@@ -25,14 +25,14 @@ DELETE {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 GET {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 
 ###
-@id =2
+@id =4
 PUT {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 Content-Type: application/json
 
 {
-    "id": 2,
-    "name": "Australia",
-    "shortName": "AU"
+    "id": 4,
+    "name": "Scotland",
+    "shortName": "SC"
 }
 
 ###
