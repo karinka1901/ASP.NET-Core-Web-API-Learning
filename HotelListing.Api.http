@@ -25,7 +25,7 @@ DELETE {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 GET {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 
 ###
-@id =4
+
 PUT {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 Content-Type: application/json
 
@@ -45,14 +45,14 @@ POST {{HotelListing.Api_HostAddress}}/api/hotels
 Content-Type: application/json
 
 {
-  "Name": "Pierogi Hotel",
-  "Address": "123 Test Street",
+  "Name": "Pancakes Hotel",
+  "Address": "pANCAKE Street",
   "Rating": 4.5,
-  "CountryId": 2 
+  "CountryId": 1 
 }
 
 ###
-
+@id =10
 DELETE {{HotelListing.Api_HostAddress}}/api/hotels/{{id}}
 
 ###
@@ -65,8 +65,8 @@ PUT {{HotelListing.Api_HostAddress}}/api/hotels/{{id}}
 Content-Type: application/json
 
 {
-  "Id": 10,
-  "Name": "Ocean Coral",
+"id": 10,  
+"Name": "Ocean Coral",
   "Address": "123 Updated Street",
   "Rating": 4.8,
   "CountryId": 1

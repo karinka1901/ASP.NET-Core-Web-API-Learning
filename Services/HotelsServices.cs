@@ -27,7 +27,7 @@ namespace HotelListing.Api.Services
                 hotel.Name,
                 hotel.Address,
                 hotel.Rating,
-                hotel.Country!.Name
+                string.Empty
             );
         }
         public async Task DeleteHotelAsync(int id)
@@ -41,6 +41,7 @@ namespace HotelListing.Api.Services
         {
             // SELECT * FROM Hotels LEFT JOIN Countries ON Hotels.CountryId = Countries.Id
             return await context.Hotels
+                .Include(q=>q.Country)
                 .Select(h => new GetHotelsDto(
                     h.Id,
                     h.Name,
@@ -70,6 +71,10 @@ namespace HotelListing.Api.Services
             hotel.Address = updateDto.Address;
             hotel.Rating = updateDto.Rating;
             hotel.CountryId = updateDto.CountryId;
+
+            context.Entry(hotel).State = EntityState.Modified;
+            context.Hotels.Update(hotel);
+
             await context.SaveChangesAsync();
         }
 
