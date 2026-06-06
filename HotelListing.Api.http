@@ -2,7 +2,7 @@
 
 ###
 
-
+@id =6
 GET {{HotelListing.Api_HostAddress}}/api/countries
 
 ###
@@ -30,9 +30,9 @@ PUT {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 Content-Type: application/json
 
 {
-    "id": 4,
-    "name": "Scotland",
-    "shortName": "SC"
+    "id": 6,
+    "name": "DogLand",
+    "shortName": "DO"
 }
 
 ###
@@ -52,7 +52,7 @@ Content-Type: application/json
 }
 
 ###
-@id =10
+
 DELETE {{HotelListing.Api_HostAddress}}/api/hotels/{{id}}
 
 ###
