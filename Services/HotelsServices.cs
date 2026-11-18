@@ -5,6 +5,7 @@ using HotelListing.Api.Results;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using HotelListing.Api.Constants;
+using HotelListing.Api.Contracts;
 
 namespace HotelListing.Api.Services;
 

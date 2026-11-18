@@ -1,4 +1,5 @@
 @HotelListing.Api_HostAddress = https://localhost:7066
+@json = application/json
 
 ###
 
@@ -8,7 +9,7 @@ GET {{HotelListing.Api_HostAddress}}/api/countries
 ###
 
 POST {{HotelListing.Api_HostAddress}}/api/countries
-Content-Type: application/json
+Content-Type: {{json}}
 
 {
   "name": "Russia",
@@ -27,7 +28,7 @@ GET {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
 ###
 
 PUT {{HotelListing.Api_HostAddress}}/api/countries/{{id}}
-Content-Type: application/json
+Content-Type: {{json}}
 
 {
     "id": 6,
@@ -42,7 +43,7 @@ GET {{HotelListing.Api_HostAddress}}/api/hotels
 ###
 
 POST {{HotelListing.Api_HostAddress}}/api/hotels
-Content-Type: application/json
+Content-Type: {{json}}
 
 {
   "Name": "Pancakes Hotel",
@@ -62,7 +63,7 @@ GET {{HotelListing.Api_HostAddress}}/api/hotels/{{id}}
 ###
 
 PUT {{HotelListing.Api_HostAddress}}/api/hotels/{{id}}
-Content-Type: application/json
+Content-Type: {{json}} 
 
 {
 "id": 10,  
@@ -70,6 +71,37 @@ Content-Type: application/json
   "Address": "123 Updated Street",
   "Rating": 4.8,
   "CountryId": 1
+}
+
+### Register
+POST {{HotelListing.Api_HostAddress}}/api/auth/register
+Content-Type: {{json}}
+
+{
+    "email": "user1@localhost.com",
+    "password": "Password123!!",
+    "FirstName": "First",
+    "LastName": "Last"
+}
+###
+POST {{HotelListing.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user2@localhost.com",
+  "password": "Password123!!"
+}
+
+###
+
+POST {{HotelListing.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "user2@localhost.com",
+    "password": "Password123!!",
+    "FirstName": "First",
+    "LastName": "Last"
 }
 
 ###
