@@ -20,7 +20,7 @@ public class BasicAuthenticationHandler(
 {
     protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        if (!Request.Headers.TryGetValue("Authorisation", out var authHeaderValues))
+        if (!Request.Headers.TryGetValue("Authorization", out var authHeaderValues))
         {
             return AuthenticateResult.NoResult();
         }

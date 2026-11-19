@@ -8,9 +8,11 @@ public class HotelMappingProfile : Profile
 {
     public HotelMappingProfile()
     {
+        CreateMap<CreateHotelDto, Hotel>();
         CreateMap<Hotel, GetHotelDto>()
             .ForMember(d => d.Country, cfg => cfg.MapFrom(s => s.Country!.Name));
-    
+        CreateMap<Hotel, GetHotelsDto>();
+
     }
 }
 

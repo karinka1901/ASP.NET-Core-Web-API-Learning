@@ -12,11 +12,12 @@ namespace HotelListing.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[AllowAnonymous] // AllowAnonymous attribute allows unauthenticated users to access this endpoint. This is important for registration and login endpoints, as users will not be authenticated yet.
+[Authorize]
 public class AuthController(IUsersService usersService) : BaseApiController
 {
-    
+   
     [HttpPost("register")] // POST api/auth/register
+    [AllowAnonymous] // AllowAnonymous attribute allows unauthenticated users to access this endpoint. 
     public async Task<ActionResult<RegisteredUserDto>> Register(RegisterUserDto registerUserDto)
     {
         #region Old method when using userManager instead of IUsersService
@@ -43,6 +44,7 @@ public class AuthController(IUsersService usersService) : BaseApiController
     }
 
     [HttpPost("login")] // POST api/auth/login
+    [AllowAnonymous]
     public async Task<ActionResult<string>> Login(LoginUserDto loginUserDto)
     {
         #region Old method when using userManager instead of IUsersService
