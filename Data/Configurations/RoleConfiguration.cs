@@ -28,3 +28,5 @@ public class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
             );
     }
 }
+
+

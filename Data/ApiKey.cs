@@ -16,6 +16,8 @@ public class ApiKey
 
     public DateTimeOffset? ExpireAtUtc { get; set; } = DateTimeOffset.UtcNow;
 
+    public DateTimeOffset? CreatedAtUtc { get; set; } = DateTimeOffset.UtcNow;
+
     [NotMapped]
     public bool IsActive => !ExpireAtUtc.HasValue || ExpireAtUtc.Value > DateTimeOffset.UtcNow;
 

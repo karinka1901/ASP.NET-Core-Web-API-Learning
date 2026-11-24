@@ -16,7 +16,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261124054406_SeedRoles";
+    public override string LastMigrationId => "20261124095631_AddedDefaultApiKey";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -40,6 +40,9 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(200)
                     .HasColumnType("nvarchar(200)");
 
+                b.Property<DateTimeOffset?>("CreatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<DateTimeOffset?>("ExpireAtUtc")
                     .HasColumnType("datetimeoffset");
 
@@ -54,6 +57,16 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("ApiKeys");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        AppName = "app",
+                        CreatedAtUtc = new DateTimeOffset(new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 11, 0, 0, 0)),
+                        ExpireAtUtc = new DateTimeOffset(new DateTime(2026, 11, 24, 9, 56, 30, 840, DateTimeKind.Unspecified).AddTicks(2359), new TimeSpan(0, 0, 0, 0, 0)),
+                        Key = "dXNlcjJAbG9jYWxob3N0LmNvbTpQYXNzd29yZDEyMyEhheh"
+                    });
             });
 
         modelBuilder.Entity("HotelListing.Api.Data.ApplicationUser", b =>
