@@ -16,7 +16,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261118054019_ExtendedIdentityUser";
+    public override string LastMigrationId => "20261124054406_SeedRoles";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,35 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("HotelListing.Api.Data.ApiKey", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("AppName")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<DateTimeOffset?>("ExpireAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Key")
+                    .IsUnique();
+
+                b.ToTable("ApiKeys");
+            });
 
         modelBuilder.Entity("HotelListing.Api.Data.ApplicationUser", b =>
             {
@@ -175,6 +204,22 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[NormalizedName] IS NOT NULL");
 
                 b.ToTable("AspNetRoles");
+
+                b.HasData(
+                    new
+                    {
+                        Id = "af6c7b82-bf3b-4e1f-b8d1-60203d76371f",
+                        ConcurrencyStamp = "8b4295dc-18f3-4376-b2df-b36ef576b351",
+                        Name = "Admin",
+                        NormalizedName = "ADMIN"
+                    },
+                    new
+                    {
+                        Id = "a5162f6d-414a-4851-a1b6-de4c5011bf5b",
+                        ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54",
+                        Name = "User",
+                        NormalizedName = "USER"
+                    });
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

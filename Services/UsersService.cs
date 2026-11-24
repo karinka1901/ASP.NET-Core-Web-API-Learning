@@ -4,10 +4,14 @@ using HotelListing.Api.Data;
 using HotelListing.Api.DTOs.Auth;
 using HotelListing.Api.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace HotelListing.Api.Services;
 
-public class UsersService(UserManager<ApplicationUser> userManager) : IUsersService
+public class UsersService(UserManager<ApplicationUser> userManager, IConfiguration configuration) : IUsersService
 {
     public async Task<Result<RegisteredUserDto>> RegisterAsync(RegisterUserDto registerUserDto)
     {
@@ -25,12 +29,16 @@ public class UsersService(UserManager<ApplicationUser> userManager) : IUsersServ
             var errors = result.Errors.Select(e => new Error(ErrorCodes.BadRequest, e.Description)).ToArray();
             return Result<RegisteredUserDto>.BadRequest(errors); // MapErrorsToResponse method maps the IdentityResult errors to a proper HTTP response. It returns a BadRequest response with the error descriptions.
         }
+
+        await userManager.AddToRoleAsync(user, registerUserDto.Role);
+
         var registeredUserDto = new RegisteredUserDto
         {
             Email = user.Email,
             FirstName = user.FirstName,
             LastName = user.LastName,
-            Id = user.Id
+            Id = user.Id,
+            Role = registerUserDto.Role,
         };
         return Result<RegisteredUserDto>.Success(registeredUserDto);
     }
@@ -49,7 +57,46 @@ public class UsersService(UserManager<ApplicationUser> userManager) : IUsersServ
             return Result<string>.Failure(new Error(ErrorCodes.BadRequest, "Invalid credentials"));
         }
 
-        return Result<string>.Success("Login successful.");
+        //Issue a token
+        var token = await GenerateToken(user);
+
+
+        return Result<string>.Success(token);
+    }
+
+    private async Task<string> GenerateToken(ApplicationUser user)
+    {
+        //Set basic user claim
+        var claims = new List<Claim>
+        {
+            new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+            new (JwtRegisteredClaimNames.Email, user.Email),
+            new (JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()), //random value when generated
+            //new Claim(JwtRegisteredClaimNames.Name, $"{user.FirstName} {user.LastName}")
+            new Claim(JwtRegisteredClaimNames.Name, user.FullName)
+        };
+
+        //set user role claims
+        var roles = await userManager.GetRolesAsync(user);
+        var roleClaims = roles.Select(x => new Claim(ClaimTypes.Role, x)).ToList();
+
+        claims = claims.Union(roleClaims).ToList();
+
+        //SetJwtKey credentials
+        var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JwtSettings:Key"]));
+        var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
+
+        //Create an encoded token
+        var token = new JwtSecurityToken(
+            issuer: configuration["JwtSettings:Issuer"],
+            audience: configuration["JwtSettings:Audience"],
+            claims: claims,
+            expires: DateTime.UtcNow.AddMinutes(Convert.ToInt32(configuration["JwtSettings:DurationInMinutes"])),
+            signingCredentials: credentials
+            );
+
+        //Return token value
+        return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }
 
