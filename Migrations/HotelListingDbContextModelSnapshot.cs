@@ -16,7 +16,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261124095631_AddedDefaultApiKey";
+    public override string LastMigrationId => "20261124103358_AddedBookingsTables";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -64,7 +64,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                         Id = 1,
                         AppName = "app",
                         CreatedAtUtc = new DateTimeOffset(new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 11, 0, 0, 0)),
-                        ExpireAtUtc = new DateTimeOffset(new DateTime(2026, 11, 24, 9, 56, 30, 840, DateTimeKind.Unspecified).AddTicks(2359), new TimeSpan(0, 0, 0, 0, 0)),
+                        ExpireAtUtc = new DateTimeOffset(new DateTime(2026, 11, 24, 10, 33, 57, 491, DateTimeKind.Unspecified).AddTicks(6986), new TimeSpan(0, 0, 0, 0, 0)),
                         Key = "dXNlcjJAbG9jYWxob3N0LmNvbTpQYXNzd29yZDEyMyEhheh"
                     });
             });
@@ -142,6 +142,55 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers");
             });
 
+        modelBuilder.Entity("HotelListing.Api.Data.Booking", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateOnly>("CheckIn")
+                    .HasColumnType("date");
+
+                b.Property<DateOnly>("CheckOut")
+                    .HasColumnType("date");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("Guests")
+                    .HasColumnType("int");
+
+                b.Property<int>("HotelId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.Property<decimal>("TotalPrice")
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<DateTime?>("UpdatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("HotelId");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("CheckIn", "CheckOut");
+
+                b.ToTable("Bookings");
+            });
+
         modelBuilder.Entity("HotelListing.Api.Data.Country", b =>
             {
                 var countryId = b.Property<int>("CountryId")
@@ -182,6 +231,9 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<decimal>("PerNightRate")
+                    .HasColumnType("decimal(18,2)");
+
                 b.Property<double>("Rating")
                     .HasColumnType("float");
 
@@ -190,6 +242,30 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CountryId");
 
                 b.ToTable("Hotels");
+            });
+
+        modelBuilder.Entity("HotelListing.Api.Data.HotelAdmin", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("HotelId")
+                    .HasColumnType("int");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("HotelId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("HotelAdmins");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -232,6 +308,13 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                         ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54",
                         Name = "User",
                         NormalizedName = "USER"
+                    },
+                    new
+                    {
+                        Id = "00413d95-e11f-4e9f-b5c1-077516d27301",
+                        ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54",
+                        Name = "Hotel Admin",
+                        NormalizedName = "HOTEL ADMIN"
                     });
             });
 
@@ -341,6 +424,25 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("HotelListing.Api.Data.Booking", b =>
+            {
+                b.HasOne("HotelListing.Api.Data.Hotel", "Hotel")
+                    .WithMany("Bookings")
+                    .HasForeignKey("HotelId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("HotelListing.Api.Data.ApplicationUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Hotel");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("HotelListing.Api.Data.Hotel", b =>
             {
                 b.HasOne("HotelListing.Api.Data.Country", "Country")
@@ -350,6 +452,25 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Country");
+            });
+
+        modelBuilder.Entity("HotelListing.Api.Data.HotelAdmin", b =>
+            {
+                b.HasOne("HotelListing.Api.Data.Hotel", "Hotel")
+                    .WithMany("Admins")
+                    .HasForeignKey("HotelId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("HotelListing.Api.Data.ApplicationUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Hotel");
+
+                b.Navigation("User");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -406,6 +527,13 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("HotelListing.Api.Data.Country", b =>
             {
                 b.Navigation("Hotels");
+            });
+
+        modelBuilder.Entity("HotelListing.Api.Data.Hotel", b =>
+            {
+                b.Navigation("Admins");
+
+                b.Navigation("Bookings");
             });
 #pragma warning restore 612, 618
     }

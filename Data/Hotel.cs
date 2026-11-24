@@ -6,6 +6,11 @@ public class Hotel
     public string Name { get; set; }
     public string Address { get; set; }
     public double Rating { get; set; }
+    public decimal PerNightRate { get; set; }
+
     public int CountryId { get; set; } //foreign key
     public Country? Country { get; set; } //navigation property
+
+    public ICollection<HotelAdmin> Admins { get; set; } = [];
+    public ICollection<Booking> Bookings { get; set; } = [];
 }

@@ -23,7 +23,14 @@ public class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
                 Name = "User",
                 NormalizedName = "USER",
                 ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54"
-            }
+            },
+             new IdentityRole
+             {
+                 Id = "00413d95-e11f-4e9f-b5c1-077516d27301",
+                 Name = "Hotel Admin",
+                 NormalizedName = "HOTEL ADMIN",
+                 ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54"
+             }
 
             );
     }
