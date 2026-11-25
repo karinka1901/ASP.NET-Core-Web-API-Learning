@@ -11,7 +11,7 @@ using System.Text;
 
 namespace HotelListing.Api.Services;
 
-public class UsersService(UserManager<ApplicationUser> userManager, IConfiguration configuration) : IUsersService
+public class UsersService(UserManager<ApplicationUser> userManager, IConfiguration configuration, IHttpContextAccessor httpContextAccessor) : IUsersService
 {
     public async Task<Result<RegisteredUserDto>> RegisterAsync(RegisterUserDto registerUserDto)
     {
@@ -98,5 +98,10 @@ public class UsersService(UserManager<ApplicationUser> userManager, IConfigurati
         //Return token value
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+
+    public string UserId => httpContextAccessor?
+        .HttpContext?
+        .User?
+        .FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? string.Empty;
 }
 
