@@ -1,4 +1,5 @@
-﻿using HotelListing.Api.Contracts;
+﻿using HotelListing.Api.AuthorizationFilters;
+using HotelListing.Api.Contracts;
 using HotelListing.Api.DTOs.Booking;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -12,7 +13,7 @@ namespace HotelListing.Api.Controllers;
 public class HotelBookingController(IBookingService bookingService) : BaseApiController
 {
     [HttpGet ("/admin")]
-    [Authorize(Roles = "Hotel Admin, Admin")]
+    [HotelOrSystemAdmin]
     public async Task<ActionResult<IEnumerable<GetBookingDto>>> GetBookingsAdmin([FromRoute]int hotelId)
     {
         var result = await bookingService.GetAdminBookingsForHotelAsync(hotelId);
@@ -48,7 +49,7 @@ public class HotelBookingController(IBookingService bookingService) : BaseApiCon
     }
 
     [HttpPut("{bookingId:int}/admin/cancel")]
-    [Authorize(Roles = "Hotel Admin, Admin")]
+    [HotelOrSystemAdmin]
     public async Task<IActionResult> AdminCancelBooking([FromRoute] int hotelId, [FromRoute] int bookingId)
     {
         var result = await bookingService.AdminCancelBookingAsync(hotelId, bookingId);
@@ -56,7 +57,7 @@ public class HotelBookingController(IBookingService bookingService) : BaseApiCon
     }
 
     [HttpPut("{bookingId:int}/admin/admin/confirm")]
-    [Authorize(Roles = "Hotel Admin, Admin")]
+    [HotelOrSystemAdmin]
     public async Task<IActionResult> AdminConfirmBooking([FromRoute] int hotelId, [FromRoute] int bookingId)
     {
         var result = await bookingService.AdminConfirmBookingAsync(hotelId, bookingId);

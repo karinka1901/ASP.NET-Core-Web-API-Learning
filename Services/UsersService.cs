@@ -100,8 +100,13 @@ public class UsersService(UserManager<ApplicationUser> userManager, IConfigurati
     }
 
     public string UserId => httpContextAccessor?
-        .HttpContext?
-        .User?
-        .FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? string.Empty;
+            .HttpContext?
+            .User?
+            .FindFirst(JwtRegisteredClaimNames.Sub)?.Value 
+        ?? httpContextAccessor?
+            .HttpContext?
+            .User?
+            .FindFirst(ClaimTypes.NameIdentifier)?.Value 
+        ?? string.Empty;
 }
 

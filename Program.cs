@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +38,7 @@ builder.Services.AddAuthentication(options =>
     //Jwt authentication
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
 
 })
 .AddJwtBearer(options =>
@@ -64,12 +66,14 @@ builder.Services.AddScoped<IUsersService, UsersService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IApiKeyValidatorService, ApiKeyValidatorService>();
 
-builder.Services.AddAutoMapper(cfg =>
-{
-    cfg.AddProfile<HotelMappingProfile>();
-    cfg.AddProfile<CountryMappingProfile>();
-}
-    );
+builder.Services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());
+
+//builder.Services.AddAutoMapper(cfg =>
+//{
+//    cfg.AddProfile<HotelMappingProfile>();
+//    cfg.AddProfile<CountryMappingProfile>();
+//}
+//    );
 
 builder.Services.AddControllers()
     .AddJsonOptions(opt =>
