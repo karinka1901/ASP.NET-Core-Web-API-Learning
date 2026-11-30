@@ -1,9 +1,9 @@
-using HotelListing.Api.Constants;
-using HotelListing.Api.Contracts;
-using HotelListing.Api.Data;
+using HotelListing.Api.Application.Contracts;
+using HotelListing.Api.Common.Constants;
+using HotelListing.Api.Common.Models.Options;
+using HotelListing.Api.Domain;
 using HotelListing.Api.Handlers;
-using HotelListing.Api.MappingProfile;
-using HotelListing.Api.Services;
+using HotelListing.Api.Application.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -11,12 +11,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
 using System.Text;
+using HotelListing.Api.Application.MappingProfile;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the IoC container.
 var connectionString = builder.Configuration.GetConnectionString("HotelListingDbConnectionString");
-builder.Services.AddDbContext<HotelListingDbContext>(options =>options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<HotelListingDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services
     .AddIdentityApiEndpoints<ApplicationUser>()
@@ -24,6 +25,12 @@ builder.Services
     .AddEntityFrameworkStores<HotelListingDbContext>();
 
 builder.Services.AddHttpContextAccessor();
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings")); //registering the bindings
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? new JwtSettings();
+if (string.IsNullOrWhiteSpace(jwtSettings.Key))
+{
+    throw new InvalidOperationException("JwtSettings: Key is not configured");
+}
 
 builder.Services.AddAuthentication(options =>
 {
@@ -49,10 +56,10 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
-        ValidIssuer = builder.Configuration["JwtSettings:Issuer"], //in settings.json
-        ValidAudience = builder.Configuration["JwtSettings:Audience"],
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:Key"])),
-        ClockSkew = TimeSpan.Zero //Default is 0
+        ValidIssuer = jwtSettings.Issuer, //in settings.json
+        ValidAudience =jwtSettings.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key ?? string.Empty)),
+        ClockSkew = TimeSpan.Zero //Default is 5
     };
 })
 .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>(AuthenticationDefaults.BasicScheme, _ => { })
@@ -66,7 +73,7 @@ builder.Services.AddScoped<IUsersService, UsersService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IApiKeyValidatorService, ApiKeyValidatorService>();
 
-builder.Services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());
+builder.Services.AddAutoMapper(cfg => { }, typeof(HotelMappingProfile).Assembly);
 
 //builder.Services.AddAutoMapper(cfg =>
 //{

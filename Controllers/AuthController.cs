@@ -1,12 +1,7 @@
-﻿using HotelListing.Api.Constants;
-using HotelListing.Api.Data;
-using HotelListing.Api.DTOs.Auth;
+﻿using HotelListing.Api.Application.Contracts;
+using HotelListing.Api.Application.DTOs.Auth;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using HotelListing.Api.Results;
-using HotelListing.Api.Contracts;
 
 namespace HotelListing.Api.Controllers;
 
@@ -15,7 +10,7 @@ namespace HotelListing.Api.Controllers;
 [Authorize]
 public class AuthController(IUsersService usersService) : BaseApiController
 {
-   
+
     [HttpPost("register")] // POST api/auth/register
     [AllowAnonymous] // AllowAnonymous attribute allows unauthenticated users to access this endpoint. 
     public async Task<ActionResult<RegisteredUserDto>> Register(RegisterUserDto registerUserDto)

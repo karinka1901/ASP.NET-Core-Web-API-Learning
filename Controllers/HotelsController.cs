@@ -1,9 +1,10 @@
-﻿using HotelListing.Api.Contracts;
-using HotelListing.Api.Data;
-using HotelListing.Api.DTOs.Hotel;
+﻿using HotelListing.Api.Application.Contracts;
+using HotelListing.Api.Common.Constants;
+using HotelListing.Api.Domain;
+using HotelListing.Api.Application.DTOs.Hotel;
+using HotelListing.Api.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace HotelListing.Api.Controllers;
 
@@ -22,7 +23,7 @@ public class HotelsController(IHotelsServices hotelsServices) : BaseApiControlle
 
     // GET: api/Hotels/5
     [HttpGet("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public async Task<ActionResult<GetHotelDto?>> GetHotel(int id)
     {
         var result = await hotelsServices.GetHotelAsync(id);
@@ -33,7 +34,7 @@ public class HotelsController(IHotelsServices hotelsServices) : BaseApiControlle
     // PUT: api/Hotels/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public async Task<IActionResult> PutHotel(int id, UpdateHotelDto hotelDto)
     {
         var result = await hotelsServices.UpdateHotelAsync(id, hotelDto);
@@ -54,7 +55,7 @@ public class HotelsController(IHotelsServices hotelsServices) : BaseApiControlle
 
     // DELETE: api/Hotels/5
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public async Task<IActionResult> DeleteHotel(int id)
     {
         var result = await hotelsServices.DeleteHotelAsync(id);

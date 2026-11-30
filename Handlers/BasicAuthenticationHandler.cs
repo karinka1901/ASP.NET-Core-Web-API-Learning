@@ -1,9 +1,6 @@
-﻿using HotelListing.Api.Contracts;
-using HotelListing.Api.Data;
-using HotelListing.Api.DTOs.Auth;
+﻿using HotelListing.Api.Application.Contracts;
+using HotelListing.Api.Application.DTOs.Auth;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
 using System.Text;
@@ -12,9 +9,9 @@ namespace HotelListing.Api.Handlers;
 
 
 public class BasicAuthenticationHandler(
-    IOptionsMonitor<AuthenticationSchemeOptions> options, 
-    ILoggerFactory logger, 
-    UrlEncoder encoder, 
+    IOptionsMonitor<AuthenticationSchemeOptions> options,
+    ILoggerFactory logger,
+    UrlEncoder encoder,
     IUsersService usersService //to talk to the database
     ) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
@@ -26,7 +23,7 @@ public class BasicAuthenticationHandler(
         }
         //Basic Base64 ({username:password})
         var authHeader = authHeaderValues.ToString();
-        if(string.IsNullOrWhiteSpace(authHeader) || !authHeader.StartsWith("Basic ", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(authHeader) || !authHeader.StartsWith("Basic ", StringComparison.OrdinalIgnoreCase))
         {
             return AuthenticateResult.NoResult();
         }
