@@ -117,7 +117,7 @@ public class BookingService(HotelListingDbContext context, IUsersService usersSe
         //if (string.IsNullOrWhiteSpace(userId))
         //    return Result<GetBookingDto>.Failure(new Error(ErrorCodes.Validation, "User is required"));
 
-        bool overlaps = await IsOverlap(hotelId, userId, dto.CheckIn, dto.CheckOut);
+        bool overlaps = await IsOverlap(hotelId, userId, dto.CheckIn, dto.CheckOut, bookingId);
 
         if (overlaps)
             return Result<GetBookingDto>.Failure(new Error(ErrorCodes.Conflict, "The selected dates overlap with an axisting booking."));
@@ -234,7 +234,7 @@ public class BookingService(HotelListingDbContext context, IUsersService usersSe
             .FirstOrDefaultAsync(b =>
                 b.Id == bookingId
                 && b.HotelId == hotelId
-                && b.UserId == userId
+                
             );
 
         if (booking is null)
@@ -251,17 +251,25 @@ public class BookingService(HotelListingDbContext context, IUsersService usersSe
 
     }
 
-    public async Task<bool> IsOverlap(int hotelId, string userId, DateOnly checkIn, DateOnly checkOut)
+    public async Task<bool> IsOverlap(int hotelId, string userId, DateOnly checkIn, DateOnly checkOut, int? bookingId = null)
     {
 
-        return await context.Bookings.AnyAsync(
-        b => b.HotelId == hotelId
-        && b.Status != BookingStatusEnum.Cancelled
-        && checkIn < b.CheckOut
-        && checkOut > b.CheckIn
-        && b.UserId == userId);
+        var query = context.Bookings
+            .Where(
+                b => b.HotelId == hotelId
+                && b.Status != BookingStatusEnum.Cancelled
+                && checkIn < b.CheckOut
+                && checkOut > b.CheckIn
+                && b.UserId == userId)
+            .AsQueryable(); //building a query
 
-        
+        if (bookingId.HasValue)
+        {
+            query = query.Where(q => q.Id != bookingId.Value);
+        }
+
+
+        return await query.AnyAsync();
     }
 }
 

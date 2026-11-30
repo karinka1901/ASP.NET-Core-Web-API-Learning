@@ -1,0 +1,22 @@
+﻿ADMIN
+"email": "admin@localhost.com",
+"password": "Pa$$$w00rd",
+"FirstName": "Karin",
+"LastName": "Admin",
+"Role": "Admin"
+
+HOTEL ADMIN
+"email": "hoteladmin@localhost.com",
+"password": "Pa$$w0rd",
+"FirstName": "Charlie",
+"LastName": "Hotel-Admin",
+"Role": "Hotel Admin"
+token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyYjQxYjM4Ny03N2NjLTRjNjEtOGZmYy1kODFmOTY5YjlkMTgiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjhlMDU2NzNjLTQzMWMtNDUwYy1hMzZjLWNiZDdjYWY1NTdhOCIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYwMTczMDUsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.PmAzB25FD8S4ZVIhP5cnFzwyYPGj2t16IPZL4u1zWIY
+
+USER
+"email": "user@localhost.com",
+"password": "Pa$w0rrd",
+"FirstName": "Markku",
+"LastName": "User",
+"Role": "User"
+

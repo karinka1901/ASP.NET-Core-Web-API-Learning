@@ -1,0 +1,78 @@
+###Variables
+@json = application/json
+@host = https://localhost:7066
+@hotelId = 18
+@bookingId = 1
+@today = {{$localDatetime iso8601}}
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMWRhYmVkNi05Mzk2LTQxYWMtYmRhMS02MTNjNTg4Nzg1ZTUiLCJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdC5jb20iLCJqdGkiOiI1N2RjNTg0Ny0zYzFiLTQzMzQtOGZhMC02NTdjYzU0NWU4ZDkiLCJuYW1lIjoiQWRtaW4gS2FyaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjAyNTA2OSwiaXNzIjoiSG90ZWxMaXN0aW5nQVBJIiwiYXVkIjoiSG90ZWxMaXN0aW5nQVBJQ2xpZW50In0.-YQWzgDNbI8E-hYv69sIMLi2sEHycRwf0y-RrJTXexI
+@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOWJmOGUyYS02YWE5LTRlMDItYjNjZi1hYTJjNDBhNzU4NjAiLCJlbWFpbCI6InVzZXJAbG9jYWxob3N0LmNvbSIsImp0aSI6IjNhZWUxOGFlLTc5MjgtNGRlMC1hMTg3LWI0OWYzMGNiYjg0OCIsIm5hbWUiOiJVc2VyIE1hcmtrdSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlVzZXIiLCJleHAiOjE3OTYwMjQ0MTUsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.fHFOszy3PJmg3DsTuDmdkuylCeM_axrjAo_pe5656qo
+@hotelToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NGIxNjVlYi05ZmViLTQ5OGEtYjhlYy05NTE0MWVhN2ZmYTEiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjkzYmZkNTQwLTA0ZmItNGUyNi1iYWFhLWY4MTQ4MjY2Njg4YSIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYwMjc0NjEsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.5u7IRNhISaP-KRwTuzWSgPThNs-a9B0pAYxVp-h3yMA
+
+### REGISTER
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "hoteladmin@localhost.com",
+  "password": "Pa$$w0rd",
+  "FirstName": "Charlie",
+  "LastName": "Hotel-Admin",
+  "Role": "Hotel Admin",
+  "associatedHotelId": 18
+}
+
+### LOGIN
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "hoteladmin@localhost.com",
+  "password": "Pa$$w0rd"
+}
+
+### CREATE BOOKING
+POST {{host}}/api/hotels/{{hotelId}}/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-12-06",
+  "checkOut": "2026-12-21",
+  "guests": 2
+}
+
+### CREATE BOOKING SINGLE NIGHT
+POST {{host}}/api/hotels/{{hotelId}}/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-12-07",
+  "checkOut": "2026-12-22",
+  "guests": 2
+}
+
+### UPDATE BOOKING
+PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-12-06",
+  "checkOut": "2026-12-08",
+  "guests": 4
+}
+
+###
+
+GET {{host}}/api/hotels/{{hotelId}}/bookings/admin
+Authorization: Bearer {{hotelToken}}
+
+
+###
+### Admin Confirm
+PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}/admin/confirm
+Authorization: Bearer {{hotelToken}}

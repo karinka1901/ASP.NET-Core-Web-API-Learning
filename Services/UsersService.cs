@@ -11,7 +11,7 @@ using System.Text;
 
 namespace HotelListing.Api.Services;
 
-public class UsersService(UserManager<ApplicationUser> userManager, IConfiguration configuration, IHttpContextAccessor httpContextAccessor) : IUsersService
+public class UsersService(UserManager<ApplicationUser> userManager, IConfiguration configuration, IHttpContextAccessor httpContextAccessor, HotelListingDbContext hotelListingDbContext) : IUsersService
 {
     public async Task<Result<RegisteredUserDto>> RegisterAsync(RegisterUserDto registerUserDto)
     {
@@ -32,6 +32,19 @@ public class UsersService(UserManager<ApplicationUser> userManager, IConfigurati
 
         await userManager.AddToRoleAsync(user, registerUserDto.Role);
 
+        //if hotel admin add to hotel admins table
+
+        if(registerUserDto.Role == "Hotel Admin")
+        {
+            var hotelAdmin = hotelListingDbContext.HotelAdmins.Add(
+                new HotelAdmin
+                {
+                    UserId = user.Id,
+                    HotelId = registerUserDto.AssociatedHotelId.GetValueOrDefault()
+                });
+            await hotelListingDbContext.SaveChangesAsync();
+        }
+        
         var registeredUserDto = new RegisteredUserDto
         {
             Email = user.Email,

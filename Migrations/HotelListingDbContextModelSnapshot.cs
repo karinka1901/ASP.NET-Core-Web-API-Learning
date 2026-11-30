@@ -16,7 +16,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261124103358_AddedBookingsTables";
+    public override string LastMigrationId => "20261130052732_FixApiKeys";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -64,7 +64,7 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                         Id = 1,
                         AppName = "app",
                         CreatedAtUtc = new DateTimeOffset(new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 11, 0, 0, 0)),
-                        ExpireAtUtc = new DateTimeOffset(new DateTime(2026, 11, 24, 10, 33, 57, 491, DateTimeKind.Unspecified).AddTicks(6986), new TimeSpan(0, 0, 0, 0, 0)),
+                        ExpireAtUtc = new DateTimeOffset(new DateTime(2027, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         Key = "dXNlcjJAbG9jYWxob3N0LmNvbTpQYXNzd29yZDEyMyEhheh"
                     });
             });
@@ -311,8 +311,8 @@ partial class HotelListingDbContextModelSnapshot : ModelSnapshot
                     },
                     new
                     {
-                        Id = "00413d95-e11f-4e9f-b5c1-077516d27301",
-                        ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d54",
+                        Id = "00413d95-e11f-4e9f-b5c1-077516d27319",
+                        ConcurrencyStamp = "f5902261-5924-4abe-ab0d-a80b92e72d51",
                         Name = "Hotel Admin",
                         NormalizedName = "HOTEL ADMIN"
                     });

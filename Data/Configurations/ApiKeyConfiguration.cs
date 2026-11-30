@@ -14,6 +14,7 @@ public class ApiKeyConfiguration : IEntityTypeConfiguration<ApiKey>
                 Id = 1, //generated online
                 AppName = "app",
                 CreatedAtUtc = new DateTime(2026, 1, 1),
+                ExpireAtUtc = new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero),
                 Key = "dXNlcjJAbG9jYWxob3N0LmNvbTpQYXNzd29yZDEyMyEhheh"
 
             }

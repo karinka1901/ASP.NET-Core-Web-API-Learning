@@ -12,7 +12,7 @@ namespace HotelListing.Api.Controllers;
 [Authorize]
 public class HotelBookingController(IBookingService bookingService) : BaseApiController
 {
-    [HttpGet ("/admin")]
+    [HttpGet ("admin")]
     [HotelOrSystemAdmin]
     public async Task<ActionResult<IEnumerable<GetBookingDto>>> GetBookingsAdmin([FromRoute]int hotelId)
     {
@@ -56,7 +56,7 @@ public class HotelBookingController(IBookingService bookingService) : BaseApiCon
         return ToActionResult(result);
     }
 
-    [HttpPut("{bookingId:int}/admin/admin/confirm")]
+    [HttpPut("{bookingId:int}/admin/confirm")]
     [HotelOrSystemAdmin]
     public async Task<IActionResult> AdminConfirmBooking([FromRoute] int hotelId, [FromRoute] int bookingId)
     {
