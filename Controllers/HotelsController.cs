@@ -1,8 +1,10 @@
 ﻿using HotelListing.Api.Application.Contracts;
-using HotelListing.Api.Common.Constants;
-using HotelListing.Api.Domain;
 using HotelListing.Api.Application.DTOs.Hotel;
 using HotelListing.Api.Application.Services;
+using HotelListing.Api.Common.Constants;
+using HotelListing.Api.Common.Models.Filtering;
+using HotelListing.Api.Common.Models.Paging;
+using HotelListing.Api.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,9 +17,9 @@ public class HotelsController(IHotelsServices hotelsServices) : BaseApiControlle
 {
     // GET: api/Hotels
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<GetHotelsDto>>> GetHotels()
+    public async Task<ActionResult<PagedResult<GetHotelsDto>>> GetHotels([FromQuery]PaginationParameteres paginationParameteres, [FromQuery] HotelFilterParameters filters)
     {
-        var result = await hotelsServices.GetHotelsAsync();
+        var result = await hotelsServices.GetHotelsAsync(paginationParameteres, filters);
         return ToActionResult(result);
     }
 

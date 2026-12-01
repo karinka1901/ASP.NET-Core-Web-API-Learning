@@ -4,6 +4,7 @@ using HotelListing.Api.Application.DTOs.Booking;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using HotelListing.Api.Common.Models.Paging;
 
 namespace HotelListing.Api.Controllers;
 
@@ -12,18 +13,22 @@ namespace HotelListing.Api.Controllers;
 [Authorize]
 public class HotelBookingController(IBookingService bookingService) : BaseApiController
 {
-    [HttpGet ("admin")]
+    [HttpGet("admin")]
     [HotelOrSystemAdmin]
-    public async Task<ActionResult<IEnumerable<GetBookingDto>>> GetBookingsAdmin([FromRoute]int hotelId)
+    public async Task<ActionResult<PagedResult<GetBookingDto>>> GetBookingsAdmin(
+        [FromRoute] int hotelId,
+        [FromQuery] PaginationParameteres paginationParameteres)
     {
-        var result = await bookingService.GetAdminBookingsForHotelAsync(hotelId);
+        var result = await bookingService.GetAdminBookingsForHotelAsync(hotelId, paginationParameteres);
         return ToActionResult(result);
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<GetBookingDto>>> GetBookings([FromRoute] int hotelId)
+    public async Task<ActionResult<PagedResult<GetBookingDto>>> GetBookings(
+        [FromRoute] int hotelId,
+        [FromQuery] PaginationParameteres paginationParameters)
     {
-        var result = await bookingService.GetBookingsForHotelAsync(hotelId);
+        var result = await bookingService.GetBookingsForHotelAsync(hotelId, paginationParameters);
         return ToActionResult(result);
     }
 

@@ -4,6 +4,10 @@ using HotelListing.Api.Domain;
 using HotelListing.Api.Application.DTOs.Country;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using HotelListing.Api.Common.Models.Paging;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using HotelListing.Api.Application.DTOs.Hotel;
+using HotelListing.Api.Common.Models.Filtering;
 
 namespace HotelListing.Api.Controllers;
 
@@ -15,9 +19,18 @@ public class CountriesController(ICountriesService countriesService) : BaseApiCo
     // GET: api/Countries
     [HttpGet]
 
-    public async Task<ActionResult<IEnumerable<GetCountriesDto>>> GetCountries()
+    public async Task<ActionResult<PagedResult<GetCountriesDto>>> GetCountries([FromQuery] PaginationParameteres paginationParameteres, [FromQuery] CountryFilterParameters filters)
     {
-        var result = await countriesService.GetCountriesAsync();
+        var result = await countriesService.GetCountriesAsync(paginationParameteres, filters);
+
+        return ToActionResult(result);
+    }
+
+    // GET: api/Countries/5
+    [HttpGet("{countryId:int}/hotels")]
+    public async Task<ActionResult<GetCountryHotelsDto>> GetCountryHotels([FromRoute] int countryId, [FromQuery] PaginationParameteres paginationParameteres, [FromQuery] CountryFilterParameters filters)
+    {
+        var result = await countriesService.GetCountryHotelsAsync(countryId, paginationParameteres, filters);
 
         return ToActionResult(result);
     }

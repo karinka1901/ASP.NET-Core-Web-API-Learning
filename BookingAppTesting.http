@@ -3,10 +3,11 @@
 @host = https://localhost:7066
 @hotelId = 18
 @bookingId = 1
+@countryId = 7
 @today = {{$localDatetime iso8601}}
 @adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMWRhYmVkNi05Mzk2LTQxYWMtYmRhMS02MTNjNTg4Nzg1ZTUiLCJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdC5jb20iLCJqdGkiOiI1N2RjNTg0Ny0zYzFiLTQzMzQtOGZhMC02NTdjYzU0NWU4ZDkiLCJuYW1lIjoiQWRtaW4gS2FyaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc5NjAyNTA2OSwiaXNzIjoiSG90ZWxMaXN0aW5nQVBJIiwiYXVkIjoiSG90ZWxMaXN0aW5nQVBJQ2xpZW50In0.-YQWzgDNbI8E-hYv69sIMLi2sEHycRwf0y-RrJTXexI
 @userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NGIxNjVlYi05ZmViLTQ5OGEtYjhlYy05NTE0MWVhN2ZmYTEiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjUwNmEyNWY2LTE2ODQtNGE2MC05ZWYxLTM1MTNhNDZjYTc0YiIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYwNDc4NTgsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.JpMoqN4EbASRKYejb3E_CKtBOwLRqfFBKD0ol1kvUPs
-@hotelToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NGIxNjVlYi05ZmViLTQ5OGEtYjhlYy05NTE0MWVhN2ZmYTEiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjliNWZmMTExLTRjMGMtNDYyNy05Y2FmLWY4MzYwMzBkNWEzNSIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYwNDc5ODcsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.pdHEBNVbeK1ZUtM4CWBGQOyOrO9FGfVtuK_aidHA-EI
+@hotelToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NGIxNjVlYi05ZmViLTQ5OGEtYjhlYy05NTE0MWVhN2ZmYTEiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjEzYmQxYzk1LTg4MjctNGE4ZC1iM2YyLTgwMjZiNTVjNDE5ZSIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYxMjI3NTQsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9.JBjmzyilf7qhgVQfIJgRAG6x-YyKs5mAGvs_HD7nHmc
 
 ### REGISTER
 POST {{host}}/api/auth/register
@@ -75,4 +76,22 @@ Authorization: Bearer {{hotelToken}}
 ###
 ### Admin Confirm
 PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}/admin/confirm
+Authorization: Bearer {{hotelToken}}
+
+###
+GET {{host}}/api/countries
+Authorization: Bearer {{hotelToken}}
+
+###
+GET {{host}}/api/hotels
+Authorization: Bearer {{hotelToken}}
+###
+###
+GET {{host}}/api/countries/{{countryId}}/hotels
+Authorization: Bearer {{hotelToken}}
+###
+GET {{host}}/api/countries/{{countryId}}/hotels?pageNumber=2&pageSize=3
+Authorization: Bearer {{hotelToken}}
+###
+GET {{host}}/api/countries/5/hotels?search=A
 Authorization: Bearer {{hotelToken}}
