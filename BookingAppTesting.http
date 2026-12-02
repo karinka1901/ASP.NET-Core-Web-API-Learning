@@ -1,5 +1,6 @@
 ###Variables
 @json = application/json
+@jsonPatch = application/json-patch+json
 @host = https://localhost:7066
 @hotelId = 18
 @bookingId = 1
@@ -7,7 +8,7 @@
 @today = {{$localDatetime iso8601}}
 @adminToken = 
 @userToken = 
-@hotelToken = 
+@hotelToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NGIxNjVlYi05ZmViLTQ5OGEtYjhlYy05NTE0MWVhN2ZmYTEiLCJlbWFpbCI6ImhvdGVsYWRtaW5AbG9jYWxob3N0LmNvbSIsImp0aSI6IjQ1ZGNjODQyLTRlZDYtNDg1Mi1iOGE4LTJkYWZmNjRkYWZkMSIsIm5hbWUiOiJIb3RlbC1BZG1pbiBDaGFybGllIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiSG90ZWwgQWRtaW4iLCJleHAiOjE3OTYyMTA0MzYsImlzcyI6IkhvdGVsTGlzdGluZ0FQSSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FQSUNsaWVudCJ9._yP215pA0Vy9aqaMYAI5tvOH3eOoididA2maHe34QUI
 
 ### REGISTER
 POST {{host}}/api/auth/register
@@ -79,7 +80,7 @@ PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}/admin/confirm
 Authorization: Bearer {{hotelToken}}
 
 ###
-GET {{host}}/api/countries
+GET {{host}}/api/countries/{{countryId}}
 Authorization: Bearer {{hotelToken}}
 
 ###
@@ -106,3 +107,15 @@ GET {{host}}/api/hotels?pageNumber=85&minRating=3.4&sortBy=rating&sortDescending
 Authorization: Bearer {{hotelToken}}
 
 ###
+
+###
+PATCH {{host}}/api/countries/{{countryId}}
+Authorization: Bearer {{hotelToken}}
+Content-Type: {{jsonPatch}}
+[
+  {
+    "op": "replace",
+    "path": "/shortName",
+    "value": "BD"
+  }
+]

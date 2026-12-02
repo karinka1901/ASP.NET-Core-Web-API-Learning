@@ -1,13 +1,15 @@
 ﻿using HotelListing.Api.Application.Contracts;
-using HotelListing.Api.Common.Constants;
-using HotelListing.Api.Domain;
 using HotelListing.Api.Application.DTOs.Country;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using HotelListing.Api.Common.Models.Paging;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using HotelListing.Api.Application.DTOs.Hotel;
+using HotelListing.Api.Common.Constants;
 using HotelListing.Api.Common.Models.Filtering;
+using HotelListing.Api.Common.Models.Paging;
+using HotelListing.Api.Common.Results;
+using HotelListing.Api.Domain;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.JsonPatch;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace HotelListing.Api.Controllers;
 
@@ -54,6 +56,21 @@ public class CountriesController(ICountriesService countriesService) : BaseApiCo
         return ToActionResult(result);
     }
 
+    //PATCH api/countries/id
+    [HttpPatch("{countryId}")]
+    [Authorize(Roles = RoleNames.HotelAdmin)]
+    public async Task<IActionResult> PatchCountry(int countryId, [FromBody] JsonPatchDocument<UpdateCountryDto> patchDoc)
+    {
+        if(patchDoc == null)
+        {
+            return BadRequest("Patch document is required");
+        }
+
+        var result = await countriesService.PatchCountryAsync(countryId, patchDoc);
+        return ToActionResult(result);
+    }
+
+
     // POST: api/Countries
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
@@ -74,5 +91,7 @@ public class CountriesController(ICountriesService countriesService) : BaseApiCo
         var result = await countriesService.DeleteCountryAsync(id);
         return ToActionResult(result);
     }
+
+  
 }
 
