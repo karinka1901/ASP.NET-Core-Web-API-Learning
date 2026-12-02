@@ -5,30 +5,33 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using HotelListing.Api.Common.Models.Paging;
+using HotelListing.Api.Common.Models.Filtering;
 
 namespace HotelListing.Api.Controllers;
 
 [Route("api/hotels/{hotelId:int}/bookings/")]
 [ApiController]
 [Authorize]
-public class HotelBookingController(IBookingService bookingService) : BaseApiController
+public class BookingController(IBookingService bookingService) : BaseApiController
 {
     [HttpGet("admin")]
     [HotelOrSystemAdmin]
     public async Task<ActionResult<PagedResult<GetBookingDto>>> GetBookingsAdmin(
         [FromRoute] int hotelId,
-        [FromQuery] PaginationParameteres paginationParameteres)
+        [FromQuery] PaginationParameteres paginationParameteres,
+        [FromQuery] BookingFilterParameters filters)
     {
-        var result = await bookingService.GetAdminBookingsForHotelAsync(hotelId, paginationParameteres);
+        var result = await bookingService.GetAdminBookingsForHotelAsync(hotelId, paginationParameteres, filters);
         return ToActionResult(result);
     }
 
     [HttpGet]
     public async Task<ActionResult<PagedResult<GetBookingDto>>> GetBookings(
         [FromRoute] int hotelId,
-        [FromQuery] PaginationParameteres paginationParameters)
+        [FromQuery] PaginationParameteres paginationParameters,
+        [FromQuery] BookingFilterParameters filters)
     {
-        var result = await bookingService.GetBookingsForHotelAsync(hotelId, paginationParameters);
+        var result = await bookingService.GetBookingsForHotelAsync(hotelId, paginationParameters, filters);
         return ToActionResult(result);
     }
 
