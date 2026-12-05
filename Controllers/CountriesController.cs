@@ -1,25 +1,27 @@
 ﻿using HotelListing.Api.Application.Contracts;
 using HotelListing.Api.Application.DTOs.Country;
-using HotelListing.Api.Application.DTOs.Hotel;
 using HotelListing.Api.Common.Constants;
 using HotelListing.Api.Common.Models.Filtering;
 using HotelListing.Api.Common.Models.Paging;
-using HotelListing.Api.Common.Results;
 using HotelListing.Api.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace HotelListing.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
+[EnableRateLimiting("fixed")]
+
 public class CountriesController(ICountriesService countriesService) : BaseApiController
 {
     // GET: api/Countries
     [HttpGet]
+    [OutputCache]
+    [Authorize]
 
     public async Task<ActionResult<PagedResult<GetCountriesDto>>> GetCountries([FromQuery] PaginationParameteres paginationParameteres, [FromQuery] CountryFilterParameters filters)
     {
@@ -61,7 +63,7 @@ public class CountriesController(ICountriesService countriesService) : BaseApiCo
     [Authorize(Roles = RoleNames.HotelAdmin)]
     public async Task<IActionResult> PatchCountry(int countryId, [FromBody] JsonPatchDocument<UpdateCountryDto> patchDoc)
     {
-        if(patchDoc == null)
+        if (patchDoc == null)
         {
             return BadRequest("Patch document is required");
         }
@@ -92,6 +94,6 @@ public class CountriesController(ICountriesService countriesService) : BaseApiCo
         return ToActionResult(result);
     }
 
-  
+
 }
 
