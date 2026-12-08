@@ -1,4 +1,5 @@
-﻿using HotelListing.Api.Application.Contracts;
+﻿using Asp.Versioning;
+using HotelListing.Api.Application.Contracts;
 using HotelListing.Api.Application.DTOs.Country;
 using HotelListing.Api.Common.Constants;
 using HotelListing.Api.Common.Models.Filtering;
@@ -12,7 +13,8 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace HotelListing.Api.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
 [ApiController]
 [EnableRateLimiting("fixed")]
 
