@@ -13,12 +13,16 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Elfie.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Serilog;
 using Serilog.Events;
+using Swashbuckle.AspNetCore.Filters;
+using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Threading.RateLimiting;
@@ -42,7 +46,7 @@ try
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services));
-       
+
 
     // Add services to the IoC container.
     var connectionString = builder.Configuration.GetConnectionString("HotelListingDbConnectionString");
@@ -75,7 +79,7 @@ try
     builder.Services.AddHttpContextAccessor();
     builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings")); //registering the bindings
     var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? new JwtSettings();
-    
+
     if (string.IsNullOrWhiteSpace(jwtSettings.Key))
     {
         Log.Fatal("JwtSettings: Key is not configured");
@@ -214,7 +218,7 @@ try
     });
 
     builder.Services.AddHealthChecks()
-        .AddCheck("self", () => HealthCheckResult.Healthy("Application is running"), 
+        .AddCheck("self", () => HealthCheckResult.Healthy("Application is running"),
             tags: ["api"])
         .AddDbContextCheck<HotelListingDbContext>(
             name: "database",
@@ -239,7 +243,83 @@ try
         options.GroupNameFormat = "'v'VVV";
         options.SubstituteApiVersionInUrl = true;
     });
+
+    #region Swagger
     
+    builder.Services.AddEndpointsApiExplorer();
+
+    builder.Services.AddSwaggerGen(options =>
+    {
+        //API Info
+        options.SwaggerDoc("v1", new OpenApiInfo
+        {
+            Version = "v1",
+            Title = "Hotel Listing API",
+            Description = "API for managing hotels, countries, bookings",
+            Contact = new OpenApiContact
+            {
+                Name = "Support Team",
+                Email = "suport@hotelisting.com"
+            },
+            License = new OpenApiLicense
+            {
+                Name = "MIT License",
+                Url = new Uri("https://opensource.org/license/mit")
+            }
+        });
+
+        options.SwaggerDoc("v2", new OpenApiInfo
+        {
+            Version = "v2",
+            Title = "Hotel Listing API V2",
+            Description = "Version 2 API for managing hotels, countries, bookings"
+        });
+
+        //XML comments
+
+        var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+        if (File.Exists(xmlPath))
+        {
+            options.IncludeXmlComments(xmlPath);
+        }
+
+        //Enable annotations
+        options.EnableAnnotations();
+
+        //Security Definitions
+        //Jwt Bearer Authentication
+        // Security Definitions
+        options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        {
+            Description = "JWT Authorization header using the Bearer scheme",
+            Name = "Authorization",
+            In = ParameterLocation.Header,
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT"
+        });
+
+        // Security Requirements
+        options.AddSecurityRequirement(document =>
+            new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+            });
+        // operation filters
+        options.ExampleFilters();
+
+        //custom operatio filters
+        options.OperationFilter<SecurityRequirementsOperationFilter>();
+
+        //order actions by method
+        options.OrderActionsBy(apiDesc => $"{apiDesc.RelativePath}_{apiDesc.HttpMethod}");
+
+    });
+    builder.Services.AddSwaggerExamplesFromAssemblyOf<Program>();
+
+    #endregion
+
     var app = builder.Build();
 
     app.UseExceptionHandler();
@@ -274,49 +354,21 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
+        app.UseSwagger();
+        app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Hotel Listing Api V1");
+            options.RoutePrefix = "swagger";
+            options.DocumentTitle = "Hotel Listing Api Documentation";
+            options.DisplayRequestDuration();
+            options.EnableDeepLinking();
+            options.EnableFilter();
+            options.ShowExtensions();
+            options.EnableValidator();
+        });
     }
 
     app.UseHttpsRedirection();
-
-    #region Health Checks
-    //app.MapHealthChecks("/healthz", new HealthCheckOptions
-    //{
-    //    ResponseWriter = async (context, report) =>
-    //    {
-    //        context.Response.ContentType = "application/json";
-
-    //        var response = new
-    //        {
-    //            status = report.Status.ToString(),
-    //            checks = report.Entries.Select(entry => new
-    //            {
-    //                name = entry.Key,
-    //                status = entry.Value.Status.ToString(),
-    //                description = entry.Value.Description,
-    //                duration = entry.Value.Duration.TotalMilliseconds,
-    //                exception = entry.Value.Exception?.Message,
-    //                data = entry.Value.Data
-    //            }),
-    //            totalDuration = report.TotalDuration.TotalMilliseconds
-    //        };
-    //        await context.Response.WriteAsync(JsonSerializer.Serialize(response, new JsonSerializerOptions
-    //        {
-    //            WriteIndented = true
-    //        }));
-    //    }
-    //});
-
-    //app.MapHealthChecks("/healthz/live", new HealthCheckOptions //like a ping test
-    //{
-    //    Predicate = _ => false
-    //});
-
-    //app.MapHealthChecks("/healthz/ready", new HealthCheckOptions 
-    //{
-    //    Predicate = check => check.Tags.Contains("db")
-    //});
-
-    #endregion
 
     app.MapHealthChecks("/healthz", new HealthCheckOptions
     {
@@ -340,7 +392,6 @@ try
     Log.Information("HotelListing Api started successfully");
 
     app.Run();
-
 }
 catch (Exception e)
 {
