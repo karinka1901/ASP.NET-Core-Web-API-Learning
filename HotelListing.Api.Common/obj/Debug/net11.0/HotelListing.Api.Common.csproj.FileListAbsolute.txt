@@ -1,0 +1,13 @@
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\bin\Debug\net11.0\HotelListing.Api.Common.deps.json
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\bin\Debug\net11.0\HotelListing.Api.Common.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\bin\Debug\net11.0\HotelListing.Api.Common.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.csproj.AssemblyReference.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.AssemblyInfoInputs.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.AssemblyInfo.cs
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.csproj.CoreCompileInputs.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\refint\HotelListing.Api.Common.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelListing.Api.Common.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\ref\HotelListing.Api.Common.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Common\obj\Debug\net11.0\HotelLis.69362F0B.Up2Date

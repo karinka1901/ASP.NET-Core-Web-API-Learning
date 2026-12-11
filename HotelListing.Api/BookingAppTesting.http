@@ -1,0 +1,162 @@
+###Variables
+@json = application/json
+@jsonPatch = application/json-patch+json
+@host = https://localhost:7066
+@hotelId = 18
+@bookingId = 1
+@countryId = 7
+@today = {{$localDatetime iso8601}}
+@adminToken = 
+@userToken = 
+@hotelToken = 
+
+### REGISTER
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "hoteladmin@localhost.com",
+  "password": "Pa$$w0rd",
+  "FirstName": "Charlie",
+  "LastName": "Hotel-Admin",
+  "Role": "Hotel Admin",
+  "associatedHotelId": 18
+}
+
+### LOGIN
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@localhost.com",
+"password": "Pa$$$w00rd"
+}
+
+### CREATE BOOKING
+POST {{host}}/api/hotels/{{hotelId}}/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-12-06",
+  "checkOut": "2026-12-21",
+  "guests": 2
+}
+
+### CREATE BOOKING SINGLE NIGHT
+POST {{host}}/api/hotels/{{hotelId}}/bookings
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-12-07",
+  "checkOut": "2026-12-22",
+  "guests": 2
+}
+
+### UPDATE BOOKING
+PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "hotelId": {{hotelId}},
+  "checkIn": "2026-01-06",
+  "checkOut": "2026-01-09",
+  "guests": 5
+}
+
+###
+
+GET {{host}}/api/hotels/{{hotelId}}/bookings/admin
+Authorization: Bearer {{hotelToken}}
+
+
+###
+### Admin Confirm
+PUT {{host}}/api/hotels/{{hotelId}}/bookings/{{bookingId}}/admin/confirm
+Authorization: Bearer {{hotelToken}}
+
+###
+GET {{host}}/api/countries/1
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{host}}/api/countries?pageNumber=6&pageSize=36
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{host}}/api/hotels
+Authorization: Bearer {{hotelToken}}
+###
+###
+GET {{host}}/api/countries/{{countryId}}/hotels
+Authorization: Bearer {{hotelToken}}
+###
+GET {{host}}/api/countries/{{countryId}}/hotels?pageNumber=2&pageSize=3
+Authorization: Bearer {{hotelToken}}
+###
+GET {{host}}/api/countries/5/hotels?search=A
+Authorization: Bearer {{hotelToken}}
+
+###
+GET {{host}}/api/hotels/{{hotelId}}/bookings/admin/?sortBy=checkin&sortDescending=false
+Authorization: Bearer {{hotelToken}}
+
+###
+
+GET {{host}}/api/hotels?pageNumber=85&minRating=3.4&sortBy=rating&sortDescending=false
+Authorization: Bearer {{hotelToken}}
+
+###
+
+###
+PATCH {{host}}/api/countries/{{countryId}}
+Authorization: Bearer {{hotelToken}}
+Content-Type: {{jsonPatch}}
+[
+  {
+    "op": "replace",
+    "path": "/shortName",
+    "value": "BD"
+  }
+]
+
+###
+POST {{host}}/api/countries
+Content-Type: {{json}}
+Authorization: Bearer {{adminToken}}
+
+
+{
+   "id": 1,
+    "name": "PuppyLand",
+    "shortName": "PP"
+
+}
+
+###
+
+DELETE {{host}}/api/countries/203
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/countries
+Authorization: Bearer {{hotelToken}}
+###
+
+GET {{host}}/api/v1/countries
+Authorization: Bearer {{hotelToken}}
+###
+
+PUT {{host}}/api/countries/203
+Content-Type: {{json}}
+Authorization: Bearer {{adminToken}}
+
+{
+    "id": 203,
+    "name": "KittenLand",
+    "shortName": "KL"
+}

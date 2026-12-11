@@ -1,0 +1,17 @@
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Application.deps.json
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Application.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Application.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Common.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Domain.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Common.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\bin\Debug\net11.0\HotelListing.Api.Domain.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.csproj.AssemblyReference.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.AssemblyInfoInputs.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.AssemblyInfo.cs
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.csproj.CoreCompileInputs.cache
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelLis.B190B841.Up2Date
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\refint\HotelListing.Api.Application.dll
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\HotelListing.Api.Application.pdb
+C:\Users\kardo\source\repos\HotelListing.Api\HotelListing.Api.Application\obj\Debug\net11.0\ref\HotelListing.Api.Application.dll
